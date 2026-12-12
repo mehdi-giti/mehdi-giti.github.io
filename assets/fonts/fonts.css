@@ -1,9 +1,18 @@
-/* Google Fonts enhance the design; system fallbacks keep it usable offline. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=VT323&display=swap');
-/* VT323 has compact glyphs. Adjust a local fallback to protect headline wrapping. */
+/* Local Latin subsets. See OFL.txt for each project's license. */
 @font-face {
-  font-family: 'Terminal Fallback';
-  src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
-  size-adjust: 68%;
+  font-family: "DM Sans";
+  src: url("dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("dm-mono.woff2") format("woff2");
   font-display: swap;
 }

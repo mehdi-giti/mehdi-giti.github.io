@@ -1,46 +1,24 @@
-# Mehdi Gitizadeh personal website
+# Mehdi Gitizadeh
 
-A responsive, single-page personal website in the Amber workstation style. Built with plain HTML, CSS, and JavaScript. No build process, framework, backend, or paid service is required.
+This is a static, single-page portfolio. GitHub Pages serves the root of `main` at [mehdi-giti.github.io](https://mehdi-giti.github.io/). It needs no build step, framework, external scripts or font service.
 
-## Open the website
+## Preview and edit
 
-Open `index.html` in a web browser. Keep the files and `assets` folder together.
+From the repository root, run `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000/). Use a local server so the browser can preload the fonts.
 
-## Publish with GitHub Pages
+- `index.html` contains the introduction, experience, biography, services, timeline, interests, contact links and metadata.
+- `styles.css` sets the color palette, typography, layouts, scene framing, transitions and reduced-motion rules.
+- `script.js` handles navigation, the portrait gallery, section reveals, timeline progress and footer year.
+- `motion.js` renders the orbit, helix and wave. The playback section sets the scene duration and transition time in seconds.
+- `assets/` contains the mark, original portrait PNGs, optimized WebP copies and three still frames rendered from the particle scenes.
+- `assets/fonts/` contains local Latin subsets of DM Sans, Instrument Serif Italic and DM Mono from Fontsource, with the SIL Open Font License and credits in `OFL.txt`.
 
-1. Create a GitHub repository, or open the repository you want to use.
-2. Upload the contents of this folder to the root of the repository. `index.html` must be directly in the root, alongside `styles.css`, `script.js`, and `assets/`.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select your branch (usually `main`) and the **/ (root)** folder, then save.
-6. Once deployment finishes, GitHub displays your website address in the Pages settings.
+Changes pushed to the publishing branch trigger the Pages workflow. The homepage uses relative asset paths. If changing a stylesheet or script, update its cache version in the HTML as needed.
 
-Relative asset paths support both a main user site and a project site such as `username.github.io/repository/`. No domain or GitHub username has been assumed. The `.nojekyll` file is included for static publishing; make sure it is uploaded if your file browser hides dotfiles.
+## Motion and accessibility
 
-Official instructions:
-https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+The opening uses WebGL 2 to project a single particle field into three shapes. The renderer limits its resolution and lowers it when frame times increase. Without WebGL, the same compositions dissolve between stills with a light layer drawn in Canvas 2D.
 
-## Edit the content
+Select a segment to switch scenes, swipe the artwork on mobile or use the round playback control to pause and resume. Animation stops when the hero leaves the viewport or the tab is hidden. Visitors who prefer reduced motion start with a still scene and can opt into playback.
 
-- `index.html`: introduction, services, biography, career timeline, interests, contact links, and page metadata.
-- `styles.css`: colors, layouts, typography, and responsive rules. Main colors are defined at the top.
-- `script.js`: mobile navigation, active-section highlighting, and the footer year.
-- `assets/mehdi-portrait.png`: introduction portrait.
-- `assets/mehdi-outdoors.png`: About section photo.
-- `assets/fonts/fonts.css`: Google Fonts import and the offline headline fallback.
-
-Fonts: VT323 for the main headline; IBM Plex Mono for navigation and small labels; Space Grotesk for body text and section headings. The custom fonts load from Google Fonts and require internet access. If Google Fonts is unavailable, the page uses system fonts and remains functional. Images and all other assets are local.
-
-The site uses the supplied CV and the requested consultation services. The CV itself is not downloadable from the page. Phone and email from the CV have not been published; the provided LinkedIn and Telegram profiles are the contact routes.
-
-## Interaction and accessibility
-
-- Responsive mobile navigation with Escape-to-close behavior.
-- All content and contact links work without JavaScript.
-- Skip link, semantic headings, visible keyboard focus, descriptive image text.
-- Reduced-motion preference respected; no flashing, boot delays, or autoplay.
-- No analytics, cookies, forms, backend calls, or API keys.
-
-## Validation
-
-Checked JavaScript syntax, local asset references, section anchors, unique IDs, image text alternatives, and the exact contact URLs. Mobile menu behavior is also checked in a DOM simulation. Live browser rendering was unavailable in the build environment; open `index.html` to review the final appearance in your browser before publishing.
+The page includes a skip link, visible keyboard focus and an Escape shortcut for closing the mobile menu. All sections, portraits and contact links remain accessible without JavaScript. Contact uses Telegram and LinkedIn. There are no analytics, forms or tracking cookies in the homepage code.
